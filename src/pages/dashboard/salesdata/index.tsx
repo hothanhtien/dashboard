@@ -51,7 +51,9 @@ export default function SalesdataPage() {
     }
     const fetchData = async (selectedFieldsObj: Record<string, boolean> = selectedFields) => {
         setLoading(true)
-        const ai_api = localStorage.getItem("ai_api")
+
+        // Gán thẳng URL API vào biến
+        const ai_api = "https://55dd326a9791.ngrok-free.app"
 
         // Convert the selected fields object to an array of field names for the API
         const apiFieldsMap: Record<string, string> = {
@@ -65,10 +67,8 @@ export default function SalesdataPage() {
             product: "Pizza Name",
         }
 
-        // Always include these fields in the API request
         const selectedApiFields = ["Revenue", "TotalQuantity"]
 
-        // Add the selected fields to the API request
         Object.entries(selectedFieldsObj).forEach(([field, isSelected]) => {
             if (isSelected && apiFieldsMap[field]) {
                 selectedApiFields.push(apiFieldsMap[field])
@@ -79,6 +79,7 @@ export default function SalesdataPage() {
             const res = await axios.post(`${ai_api}/fact-combined`, {
                 selected: selectedApiFields,
             })
+            console.log(res.data)
             if (res.status === 200) {
                 setItems(res.data.result)
             }
@@ -88,6 +89,7 @@ export default function SalesdataPage() {
             setLoading(false)
         }
     }
+
 
     const [selectedFields, setSelectedFields] = useState<Record<string, boolean>>({
         country: false,
